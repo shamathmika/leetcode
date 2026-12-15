@@ -6,19 +6,16 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        inorder = []
         def dfs(root):
             if root is None:
-                return
+                return True
             
-            dfs(root.left)
-            inorder.append(root.val)
-            dfs(root.right)
-        
-        dfs(root)
-
-        for i in range(len(inorder) - 1):
-            if inorder[i] >= inorder[i+1]:
+            if not dfs(root.left):
                 return False
-        
-        return True
+            if root.val <= self.prev:
+                return False
+            self.prev = root.val
+            return dfs(root.right)
+
+        self.prev = float("-inf")
+        return dfs(root)
